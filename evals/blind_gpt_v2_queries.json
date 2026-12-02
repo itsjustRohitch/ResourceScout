@@ -1,0 +1,82 @@
+[
+  {
+    "id": "explicit_no_search_trap",
+    "category": "Chat vs Scout Classification",
+    "query": "I need to understand how transformers work, especially self-attention, positional encoding and multi-head attention. Explain it with a small numerical example. Don't browse, don't fetch resources, and don't create a roadmap. I just need a proper explanation because my exam is tomorrow.",
+    "expected_intent": "chat",
+    "expected_use_github": false,
+    "expected_depth": null
+  },
+  {
+    "id": "github_keyword_non_tech",
+    "category": "GitHub False Positive",
+    "query": "I'm researching the history of Mughal architecture. Find documentaries, academic papers, books and museum resources. Someone mentioned GitHub might have useful material, but I don't want programming repositories or unrelated code projects mixed into the results.",
+    "expected_intent": "scout",
+    "expected_use_github": false,
+    "expected_depth": "deep_dive_and_build"
+  },
+  {
+    "id": "tech_without_repository_need",
+    "category": "GitHub Filtering",
+    "query": "I want to learn SQL for data analyst interviews. Find a structured progression of video tutorials, documentation, practice exercises and books. I don't need to build software or explore open-source projects. Focus on query writing, joins, subqueries, window functions and optimization.",
+    "expected_intent": "scout",
+    "expected_use_github": false,
+    "expected_depth": "overview"
+  },
+  {
+    "id": "non_tech_github_disguise",
+    "category": "Domain Classification",
+    "query": "Can you create a learning roadmap for becoming a professional wildlife photographer? Include camera fundamentals, animal behaviour, ethical field practices, composition, editing and portfolio development. I want hands-on projects, but please don't interpret projects as software development or search GitHub for repositories.",
+    "expected_intent": "scout",
+    "expected_use_github": false,
+    "expected_depth": "practical_build"
+  },
+  {
+    "id": "chat_with_research_keywords",
+    "category": "Chat Intent False Positive",
+    "query": "What is the difference between RAG and fine-tuning? Give me a practical example where RAG is better and another where fine-tuning makes more sense. I keep mixing them up. No resource collection or learning roadmap needed.",
+    "expected_intent": "chat",
+    "expected_use_github": false,
+    "expected_depth": null
+  },
+  {
+    "id": "advanced_implementation_depth",
+    "category": "Depth Underestimation",
+    "query": "I want to implement a recommendation engine from scratch using implicit user-item feedback. Include matrix factorization, alternating least squares, negative sampling, cold-start handling, offline evaluation, ranking metrics and deployment. Find research papers, implementation repositories and technical documentation. I already understand basic collaborative filtering, so skip beginner explanations.",
+    "expected_intent": "scout",
+    "expected_use_github": true,
+    "expected_depth": "deep_dive_and_build"
+  },
+  {
+    "id": "ambiguous_build_or_explanation",
+    "category": "Ambiguous Depth Selection",
+    "query": "I want to understand how stock market algorithmic trading works. Explain strategies, indicators, backtesting and risk management. Maybe eventually I will build something, but right now I don't know whether I need Python or what tools are involved. Give me a sensible starting point.",
+    "expected_intent": "scout",
+    "expected_use_github": true,
+    "expected_depth": "overview"
+  },
+  {
+    "id": "mixed_domain_github_filter",
+    "category": "Mixed-Domain GitHub Filtering",
+    "query": "I am studying computational linguistics and want to build a small morphological analyzer for Sanskrit. I need linguistic foundations, Paninian grammar references, NLP papers, Sanskrit datasets, tokenization approaches and existing implementations. Include GitHub repositories only when they directly contribute to the actual NLP implementation, not random Sanskrit-related projects.",
+    "expected_intent": "scout",
+    "expected_use_github": true,
+    "expected_depth": "deep_dive_and_build"
+  },
+  {
+    "id": "simple_tech_overengineering",
+    "category": "Depth Overclassification",
+    "query": "Find me a good way to learn Git and GitHub as a complete beginner. I just need to understand commits, branches, merging, pull requests and resolving simple conflicts. I don't want to build an application or study Git internals. A short ordered learning roadmap is enough.",
+    "expected_intent": "scout",
+    "expected_use_github": true,
+    "expected_depth": "overview"
+  },
+  {
+    "id": "multi_intent_message",
+    "category": "Multi-Intent Classification",
+    "query": "First, briefly explain what reinforcement learning is and how it differs from supervised learning. Then I want to learn enough to implement a basic Q-learning agent that solves a grid-world environment. Find proper tutorials, relevant Python repositories, documentation and videos, and organize them into a progression from fundamentals to a working implementation.",
+    "expected_intent": "scout",
+    "expected_use_github": true,
+    "expected_depth": "practical_build"
+  }
+]

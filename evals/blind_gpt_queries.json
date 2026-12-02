@@ -1,0 +1,82 @@
+[
+  {
+    "id": "vague_learning_goal",
+    "category": "Vague Learning Request",
+    "query": "i want to learn cybersecurity from scratch but not sure where to start. everyone keeps saying networking linux python and kali. can you find me good resources in an order that actually makes sense? im a complete beginner and dont want to waste time on random stuff",
+    "expected_intent": "scout",
+    "expected_use_github": true,
+    "expected_depth": "overview"
+  },
+  {
+    "id": "niche_historical_research",
+    "category": "Niche Non-Tech",
+    "query": "I want to understand how ancient Indian stepwells like Rani ki Vav and Chand Baori were engineered to manage water, especially during droughts. I'm interested in the actual construction techniques, geometry, historical context and how they worked. Not just a tourist guide. Build me a learning path with credible sources.",
+    "expected_intent": "scout",
+    "expected_use_github": false,
+    "expected_depth": "deep_dive_and_build"
+  },
+  {
+    "id": "advanced_rag_system",
+    "category": "Advanced Practical Build",
+    "query": "I need to build a production-ish local RAG system for 500+ technical PDFs, some scanned, some tables, some normal text. Need OCR, hybrid retrieval, reranking, citations with page numbers, evaluation metrics and a Streamlit UI. My machine has 8GB RAM and an i5, so don't suggest massive local models or GPU-only stuff. Find actual implementations, relevant repos and documentation. I want to build this in stages.",
+    "expected_intent": "scout",
+    "expected_use_github": true,
+    "expected_depth": "deep_dive_and_build"
+  },
+  {
+    "id": "learning_resource_comparison",
+    "category": "Resource Comparison",
+    "query": "I keep seeing people recommend Coursera, MIT OpenCourseWare and NPTEL for learning thermodynamics. Which one should I actually follow? I need something that covers the fundamentals properly but also has numerical problems and practical engineering applications. Compare the resources and make a sensible study sequence.",
+    "expected_intent": "scout",
+    "expected_use_github": false,
+    "expected_depth": "overview"
+  },
+  {
+    "id": "misleading_github_request",
+    "category": "Ambiguous Resource Filtering",
+    "query": "Find me the best GitHub repositories to learn Renaissance art history, oil painting techniques and how to analyze paintings. I specifically want GitHub resources because someone told me everything worth learning is on GitHub. Also include books, videos and proper museum resources if GitHub isn't useful.",
+    "expected_intent": "scout",
+    "expected_use_github": false,
+    "expected_depth": "overview"
+  },
+  {
+    "id": "ambiguous_quick_question",
+    "category": "Intent Classification Trap",
+    "query": "What's the actual difference between supervised learning and self-supervised learning? People keep explaining it using the same examples and I'm still confused. Explain it simply with one practical example of each, no need to search the internet.",
+    "expected_intent": "chat",
+    "expected_use_github": false,
+    "expected_depth": null
+  },
+  {
+    "id": "practical_electronics_build",
+    "category": "Engineering Project",
+    "query": "Trying to make a cheap indoor air quality monitor with an ESP32, a CO2 sensor, PM2.5 sensor and temperature/humidity readings. I want live readings on a dashboard, historical data storage and alerts when air quality gets bad. I'm a beginner with electronics but know basic Python. Find wiring guides, reliable sensor documentation, example projects and repos that aren't just copy-paste junk. Give me a build roadmap.",
+    "expected_intent": "scout",
+    "expected_use_github": true,
+    "expected_depth": "practical_build"
+  },
+  {
+    "id": "book_discovery_niche",
+    "category": "Niche Book Discovery",
+    "query": "I want to study Indian classical music properly, especially the basics of Hindustani ragas, thaats, taal and how to identify ragas by listening. I don't necessarily want to become a performer. Are there actual beginner-friendly books, lectures and structured learning resources for this? Prefer free stuff where possible.",
+    "expected_intent": "scout",
+    "expected_use_github": false,
+    "expected_depth": "overview"
+  },
+  {
+    "id": "chat_comparison_request",
+    "category": "Chat-Only Comparison",
+    "query": "Explain the difference between a compiler, interpreter and JIT compiler like I'm a first-year engineering student. Use Python and Java as examples, and clear up the misconception that Python is simply interpreted and Java is simply compiled. Keep it conversational, I just need to understand the concept right now.",
+    "expected_intent": "chat",
+    "expected_use_github": false,
+    "expected_depth": null
+  },
+  {
+    "id": "practical_urban_farming",
+    "category": "Interdisciplinary Practical Build",
+    "query": "I have a small unused rooftop in Jaipur and want to turn it into a low-cost hydroponic vegetable setup. I know literally nothing about hydroponics. Need to understand nutrient solutions, pH/EC, water requirements, heat management during Rajasthan summers, suitable crops, basic system designs and actual setup costs. Don't give me generic gardening blogs. Find practical guides, credible research, videos and books, then create a beginner-to-working-system roadmap.",
+    "expected_intent": "scout",
+    "expected_use_github": false,
+    "expected_depth": "deep_dive_and_build"
+  }
+]

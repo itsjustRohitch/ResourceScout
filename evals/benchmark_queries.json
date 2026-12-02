@@ -1,0 +1,58 @@
+[
+  {
+    "id": "rag_deep_practical",
+    "category": "Deep Technical + Practical (AI/ML)",
+    "query": "I want to learn about RAG in depth and also apply it practically",
+    "expected_intent": "scout",
+    "expected_use_github": true,
+    "expected_depth": "deep_dive_and_build"
+  },
+  {
+    "id": "docker_beginner_hands_on",
+    "category": "Hands-On Beginner (DevOps)",
+    "query": "Learn Docker networking from scratch with practical examples",
+    "expected_intent": "scout",
+    "expected_use_github": true,
+    "expected_depth": "practical_build"
+  },
+  {
+    "id": "fourier_stem",
+    "category": "Non-CS STEM (Math/Signals)",
+    "query": "Understand Fourier Transform intuition and real-world signal processing applications",
+    "expected_intent": "scout",
+    "expected_use_github": null,
+    "expected_depth": "deep_dive_and_build"
+  },
+  {
+    "id": "roman_republic_humanities",
+    "category": "Non-Technical (Humanities)",
+    "query": "What caused the Fall of the Roman Republic and its key turning points?",
+    "expected_intent": "scout",
+    "expected_use_github": false,
+    "expected_depth": "overview"
+  },
+  {
+    "id": "vague_caching",
+    "category": "Vague / Underspecified Prompt",
+    "query": "teach me distributed caching",
+    "expected_intent": "scout",
+    "expected_use_github": true,
+    "expected_depth": "practical_build"
+  },
+  {
+    "id": "casual_chat_guard",
+    "category": "Non-Scout Edge Case (Chat)",
+    "query": "Hey thanks, that was super helpful!",
+    "expected_intent": "chat",
+    "expected_use_github": null,
+    "expected_depth": null
+  },
+  {
+    "id": "conceptual_chat_qa",
+    "category": "Conversational Tutor Mode (Chat Q&A)",
+    "query": "Compare BM25 keyword search vs dense vector embeddings in simple terms",
+    "expected_intent": "chat",
+    "expected_use_github": null,
+    "expected_depth": null
+  }
+]

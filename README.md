@@ -1,104 +1,75 @@
-# ResourceScout
+# ⚡ ResourceScout 2.0
 
-**Theme:** Hyper-Personalized Learning  
-**Hackathon:** GenAI Frontiers: App Development using the Gemini API
+**An Autonomous, 100% Free-Forever Learning Resource Scouting Engine & Conversational AI Tutor.**
 
-ResourceScout is an autonomous academic research assistant that transforms static course materials (PDFs, images, handouts) into interactive learning experiences. It leverages the multimodal capabilities of **Google Gemini 2.5 Flash** to "see" documents, understand context, and autonomously curate high-quality study resources from across the web.
-
----
-
-## ⚠️ Mandatory API Disclaimer
-**This project requires a valid Google Gemini API Key to function.** User API keys are used strictly for the current session to authenticate requests with Google's Generative AI services. Keys are **never stored**, logged, or saved to any persistent database.
+ResourceScout isn't another generic "chat with your PDF" wrapper. Give it any topic—or upload a course syllabus/slides/notes as a target brief—and it runs a **4-stage self-correcting agentic pipeline** that translates your intent, scouts 4 zero-cost sources in parallel, critiques and rewrites weak queries automatically, enforces a deterministic **URL Grounding Gate**, and assembles a structured **Resource Dossier**. For conceptual Q&A, comparisons, or quizzes, it switches seamlessly into fast **Conversational Tutor Mode**.
 
 ---
 
-## 🌟 Key Features
+## 🌟 What Makes It Different
 
-* **👁️ Multimodal Document Intelligence:** * Uses **Gemini 2.5 Flash** to perform OCR on handwritten notes and analyze complex PDF diagrams.
-    * Understand context from visual inputs (charts, graphs) as well as text.
-
-* **🧠 "Two-Brain" Architecture:**
-    * **Architect Brain (JSON Mode):** Handles structured logic, intent classification, and generates precise search queries.
-    * **Writer Brain (Creative Mode):** Generates human-like summaries, quizzes, and explanations.
-
-* **🕵️ Autonomous Research Agent:**
-    * Automatically detects the hardest concepts in your document.
-    * Performs real-time, region-locked (US-EN) web searches to find verified academic articles.
-    * Fetches relevant YouTube video tutorials automatically.
-
-* **🛡️ Fail-Safe Resiliency:** * Features a robust fallback system that generates direct deep-links to reputable sources (Khan Academy, Google Scholar) if external search APIs experience downtime or rate limits.
-
-* **🎨 Brutalist Dark Mode UI:** * A high-contrast, focus-driven interface built with Streamlit custom CSS.
+* **🧠 4-Stage Self-Correcting Pipeline (`Translate → Parallel Scout → Critic Retry → Synthesize + URL Gate`)**
+  * **Stage 1 — Query Translator & Router:** Uses Gemini (`google-genai` SDK) with strict **Pydantic v2 `response_schema`** to route between fast **Conversational Tutor Mode** and full **Scouting Mode**, smartly skipping GitHub on non-coding topics.
+  * **Stage 2 — Parallel Free Scouts (Zero Paid APIs, Zero Topic Hardcoding):**
+    1. **YouTube + Transcripts:** Fetches real video transcripts (`youtube-transcript-api`) to pinpoint **exact jump timestamps** (`?t=165s`).
+    2. **Verified Web & Docs:** Combines `ddgs`, Hacker News Algolia, and Wikipedia Search API with concurrent `trafilatura` full-text extraction.
+    3. **Hands-On GitHub Repos:** Queries GitHub's free public API for starred, practical repositories (when relevant).
+    4. **Reference Books:** Fast Open Library lookup + deterministic **Google Books** links for canonical titles.
+  * **Stage 3 — LLM Quality Critic (Pass 2 Reiteration):** Inspects Pass 1 results and rewrites *only* weak/empty channels for 1 bounded re-scout pass.
+  * **Stage 4 — Grounded Synthesizer + Deterministic URL Gate:** Verifies every video, article, and repo URL against live-fetched scout results in Python—eliminating hallucinated links mathematically.
+* **💬 Hybrid Conversational Tutor Mode:** Ask follow-up conceptual questions, comparisons, or quizzes grounded in your chat history, uploaded PDFs/notes, and active Dossier (~5s, no redundant web scouting).
+* **⚡ 1-Click Instant Demo Mode:** Visitors opening the deployed link can explore full pre-scouted Dossiers immediately—zero API key required.
+* **🎨 Dark Research Brutalism UI:** Sleek obsidian research workspace with sharp brutalist borders, tabbed Dossiers, and Markdown `.md` export (original Neo-Brutalist theme preserved in `frontend_neobrutalism_backup.py`).
 
 ---
 
-## 🛠️ Tech Stack
+## 📊 Reproducible Benchmark Results
 
-* **Core Engine:** Google Gemini 2.5 Flash (`google-generativeai`)
-* **Frontend:** Streamlit
-* **Search Tools:** `duckduckgo-search` (Web), `Youtube-python` (Video)
-* **Processing:** `Pillow` (Image Processing), `PyPDF2` (Document Parsing)
+Evaluated across **26 multi-domain queries**—including **20 blind adversarial prompts generated independently by ChatGPT** (covering Mughal architecture, ancient Indian stepwells, Sanskrit NLP, ESP32 hardware, Jaipur rooftop hydroponics, and GitHub/chat routing traps):
 
----
+| Benchmark Suite | Cases | Intent Acc | Smart GitHub Acc | Zero-Hallucination URLs | Roadmap Coherence | Signal-to-Noise | Full Report |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
+| **Core Multi-Domain** | 6 | **100.0%** | **100.0%** | 98.8% *(pre-gate)* | **5.0 / 5** | 4.6 / 5 | [`evals/benchmark_report.md`](evals/benchmark_report.md) |
+| **Blind GPT Adversarial v1** | 10 | 90.0% | **100.0%** | **100.0%** | 4.5 / 5 | 4.38 / 5 | [`evals/blind_gpt_report.md`](evals/blind_gpt_report.md) |
+| **Blind GPT Unseen Holdout v2** | 10 | **100.0%** | **100.0%** | **100.0%** | **4.75 / 5** | **4.5 / 5** | [`evals/blind_gpt_v2_report.md`](evals/blind_gpt_v2_report.md) |
 
-## 📂 Repository Structure
+> **Honest Free-Tier Tradeoffs Documented:** Running 20+ consecutive batch scouts from a single IP can trigger temporary rate-limits on YouTube's unofficial transcript endpoint (transcript timestamps hit `100%` in normal runs, `0%` during heavy batch cooldowns). All scouts degrade gracefully without crashing.
 
-A quick guide to the codebase architecture:
-
-```text
-ResourceScout/
-├── main.py              # 🖥️ The Entry Point: Handles the Streamlit UI, State Management, and Layout.
-├── service.py           # ⚙️ The Controller: Connects the UI to the Core logic; handles caching and error recovery.
-├── core/                # 🧠 The Core Engine (Backend Logic)
-│   ├── llm.py           #    - Gemini Handler: Manages the "Two-Brain" (JSON vs Text) logic and Retry loops.
-│   ├── retrieval.py     #    - Search Engine: Handles DuckDuckGo (Web) and YouTube searching with strict region filtering.
-│   └── files.py         #    - I/O Layer: Processes PDF parsing and Image OCR using Gemini Vision.
-├── requirements.txt     # 📦 Dependencies: List of required Python libraries.
-└── .gitignore           # 🛡️ Safety: Prevents uploading venv, secrets, and cache files.
+Re-run any benchmark yourself:
+```bash
+python evals/run_benchmark.py --dataset evals/blind_gpt_v2_queries.json --out evals/blind_gpt_v2_report.md --api-key YOUR_GEMINI_KEY
+```
 
 ---
 
-## 🚀 How to Run Locally
+## 🛠️ 100% Free-Forever Stack
 
-1.  **Clone the Repository**
-    ```bash
-    git clone [https://github.com/yourusername/resourcescout.git](https://github.com/yourusername/resourcescout.git)
-    cd resourcescout
-    ```
-
-2.  **Set Up Environment**
-    ```bash
-    python -m venv venv
-    # Windows:
-    venv\Scripts\activate
-    # Mac/Linux:
-    source venv/bin/activate
-    ```
-
-3.  **Install Dependencies**
-    ```bash
-    pip install -r requirements.txt
-    ```
-
-4.  **Run the App**
-    ```bash
-    streamlit run main.py
-    ```
-
-5.  **Authenticate:** Enter your Gemini API Key in the sidebar to activate the agent.
+* **LLM:** Google Gemini 2.5 Flash (`google-genai` free tier, BYOK — never stored)
+* **Schemas:** `pydantic` v2 (`response_schema`)
+* **Scouts:** `youtube-search`, `youtube-transcript-api`, `ddgs`, `trafilatura`, `httpx`, GitHub Public API, HN Algolia API, Wikipedia API, Open Library + Google Books
+* **Document Briefs:** `pymupdf`, `python-pptx`, `Pillow`
+* **UI & Hosting:** Streamlit (deployable for $0 on **Streamlit Community Cloud** or **Hugging Face Spaces**)
 
 ---
 
-## 💡 Usage Examples
+## 🚀 Run Locally
 
-1.  **Syllabus Extraction:** Upload a course handout and click **"Summarize Docs"**. The agent will extract the core syllabus and find resources for the most complex topic.
-2.  **Exam Prep:** Upload a photo of a math problem and ask: *"Give me 5 similar numerical problems to practice."*
-3.  **Concept Deep-Dive:** Ask any question, and the agent will return a text explanation + a video tutorial + an academic article.
+```bash
+git clone https://github.com/itsjustRohitch/ResourceScout.git
+cd ResourceScout
+python -m venv .venv
+# Windows:
+.venv\Scripts\activate
+# Mac/Linux:
+source .venv/bin/activate
 
----
+pip install -r requirements.txt
+streamlit run main.py
+```
 
-## 🏆 Project Status
+## ☁️ Deploy for $0 (Streamlit Community Cloud)
 
-Submitted for the **GenAI Frontiers Hackathon 2025**.
-* **Model Used:** Gemini 2.5 Flash
-* **Agent Type:** Multi-step Retrieval Augmented Generation (RAG)
+1. Push this repo to GitHub.
+2. Go to [share.streamlit.io](https://share.streamlit.io) → **New app**.
+3. Select your repo (`itsjustRohitch/ResourceScout`), branch `main`, and main file path `main.py` → click **Deploy**.
+4. Visitors can immediately click **⚡ Instant Demo** or paste their own free Gemini API key.
