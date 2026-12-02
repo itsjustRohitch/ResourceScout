@@ -1,10 +1,26 @@
-# ⚡ ResourceScout 2.0
+# ⚡ ResourceScout
 
 **An Autonomous, 100% Free-Forever Learning Resource Scouting Engine & Conversational AI Tutor.**
 
 🚀 **Live App:** **[Try ResourceScout Live on Streamlit Cloud ↗](https://resourcescout-afq7rkq6bfubbwevrp2yzz.streamlit.app/)** *(Click **⚡ Instant Demo** to explore immediately — zero API key required!)*
 
 ResourceScout isn't another generic "chat with your PDF" wrapper. Give it any topic—or upload a course syllabus/slides/notes as a target brief—and it runs a **4-stage self-correcting agentic pipeline** that translates your intent, scouts 4 zero-cost sources in parallel, critiques and rewrites weak queries automatically, enforces a deterministic **URL Grounding Gate**, and assembles a structured **Resource Dossier**. For conceptual Q&A, comparisons, or quizzes, it switches seamlessly into fast **Conversational Tutor Mode**.
+
+---
+
+## 📸 Live App Preview
+
+### Landing Page (Dark Research Brutalism + Instant Demo Mode)
+![ResourceScout Landing Page](assets/landing.png)
+
+### Live 4-Stage Self-Correcting Critic Loop
+![Live 4-Stage Agentic Critic Loop](assets/agentic_critic_loop.png)
+
+### Generated Resource Dossier & Ordered Learning Roadmap
+![Resource Dossier and Roadmap](assets/dossier_roadmap.png)
+
+### Live Hands-On GitHub Repository Scout
+![GitHub Repositories Tab](assets/dossier_github.png)
 
 ---
 
