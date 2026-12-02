@@ -2,6 +2,8 @@
 
 **An Autonomous, 100% Free-Forever Learning Resource Scouting Engine & Conversational AI Tutor.**
 
+🚀 **Live App:** **[Try ResourceScout Live on Streamlit Cloud ↗](https://resourcescout-afq7rkq6bfubbwevrp2yzz.streamlit.app/)** *(Click **⚡ Instant Demo** to explore immediately — zero API key required!)*
+
 ResourceScout isn't another generic "chat with your PDF" wrapper. Give it any topic—or upload a course syllabus/slides/notes as a target brief—and it runs a **4-stage self-correcting agentic pipeline** that translates your intent, scouts 4 zero-cost sources in parallel, critiques and rewrites weak queries automatically, enforces a deterministic **URL Grounding Gate**, and assembles a structured **Resource Dossier**. For conceptual Q&A, comparisons, or quizzes, it switches seamlessly into fast **Conversational Tutor Mode**.
 
 ---
@@ -12,7 +14,7 @@ ResourceScout isn't another generic "chat with your PDF" wrapper. Give it any to
   * **Stage 1 — Query Translator & Router:** Uses Gemini (`google-genai` SDK) with strict **Pydantic v2 `response_schema`** to route between fast **Conversational Tutor Mode** and full **Scouting Mode**, smartly skipping GitHub on non-coding topics.
   * **Stage 2 — Parallel Free Scouts (Zero Paid APIs, Zero Topic Hardcoding):**
     1. **YouTube + Transcripts:** Fetches real video transcripts (`youtube-transcript-api`) to pinpoint **exact jump timestamps** (`?t=165s`).
-    2. **Verified Web & Docs:** Combines `ddgs`, Hacker News Algolia, and Wikipedia Search API with concurrent `trafilatura` full-text extraction.
+    2. **Verified Web & Docs:** Combines `ddgs`, Hacker News Algolia, and Wikipedia Search API with concurrent `trafilatura` full-text extraction—plus automatic **Gemini Google Search Grounding** fallback on cloud deployments.
     3. **Hands-On GitHub Repos:** Queries GitHub's free public API for starred, practical repositories (when relevant).
     4. **Reference Books:** Fast Open Library lookup + deterministic **Google Books** links for canonical titles.
   * **Stage 3 — LLM Quality Critic (Pass 2 Reiteration):** Inspects Pass 1 results and rewrites *only* weak/empty channels for 1 bounded re-scout pass.
@@ -46,7 +48,7 @@ python evals/run_benchmark.py --dataset evals/blind_gpt_v2_queries.json --out ev
 
 * **LLM:** Google Gemini 2.5 Flash (`google-genai` free tier, BYOK — never stored)
 * **Schemas:** `pydantic` v2 (`response_schema`)
-* **Scouts:** `youtube-search`, `youtube-transcript-api`, `ddgs`, `trafilatura`, `httpx`, GitHub Public API, HN Algolia API, Wikipedia API, Open Library + Google Books
+* **Scouts:** `youtube-search`, `youtube-transcript-api`, `ddgs`, `trafilatura`, `httpx`, Gemini Google Search Grounding, GitHub Public API, HN Algolia API, Wikipedia API, Open Library + Google Books
 * **Document Briefs:** `pymupdf`, `python-pptx`, `Pillow`
 * **UI & Hosting:** Streamlit (deployable for $0 on **Streamlit Community Cloud** or **Hugging Face Spaces**)
 

@@ -381,6 +381,20 @@ def run_scout_with_trace(
         deep_mode=deep_mode,
     )
 
+    # Cloud-IP Resilience: If DuckDuckGo/HN/Wiki returned < 2 verified articles
+    # (common on shared cloud datacenter IPs), use Gemini's native Google Search Grounding.
+    verified_web = [a for a in bundle.articles if a.get("verified")]
+    if len(verified_web) < 2:
+        _emit(status_cb, "🌐 Cloud Fallback — Running Gemini Google Search Grounding for live web docs...")
+        grounded_web = client.search_web_grounded(web_queries[0], max_results=5)
+        seen_urls = {a["url"] for a in bundle.articles}
+        fresh_web = [a for a in grounded_web if a["url"] not in seen_urls]
+        if fresh_web:
+            bundle.articles = fresh_web + bundle.articles
+            bundle.notes.append(
+                f"Cloud Fallback — Gemini Google Search Grounding: +{len(fresh_web)} verified web sources"
+            )
+
     # --- STAGE 3: LLM CRITIC & ITERATIVE RE-SCOUT (PASS 2, BOUNDED TO 1 RETRY) ---
     _emit(status_cb, "🔎 Stage 3/4 — Critic inspecting Pass 1 candidate quality...")
     critique: Optional[ScoutCritique] = None
